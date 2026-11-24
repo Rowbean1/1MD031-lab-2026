@@ -1,1 +1,103 @@
-Hello world
+<!DOCTYPE HTML>
+<html lang="en">
+
+<!-- Fixa indentering: shift+alt+f -->
+
+<head>
+    <title>Burger website</title>
+    <meta charset="utf-8" />
+</head>
+
+<body>
+    <header>
+        <h1>Welcome to Meme Burgers Online</h1>
+    </header>
+    <main>
+        <section>
+            <h2>Select Burgers</h2>
+            <p>This is where you choose what burger you want to order</p>
+
+            <div style="display: inline-block">
+                <h3>McPickle Pounder</h3>
+                <img src="/img/McPicklePounder.jpg" alt="McPicklePounder" style="width: 300px;">
+                <ul>
+                    <li>Vegan</li>
+                    <li>Contains traces of pickles</li>
+                </ul>
+            </div>
+
+            <div style="display: inline-block">
+                <h3>Saturn Burger</h3>
+                <img src="/img/SaturnBurger.jpg" alt="Saturnburger" style="width: 300px;">
+                <ul>
+                    <li>Vegan</li>
+                    <li>Contains traces of onion</li>
+                </ul>
+            </div>
+
+            <div style="display: inline-block">
+                <h3>Tomatonator</h3>
+                <img src="/img/Tomatonator.jpg" alt="Tomatonator" style="width: 300px;">
+                <ul>
+                    <li>Vegan</li>
+                    <li>Contains traces of tomato</li>
+                </ul>
+            </div>
+
+        </section>
+        <section>
+            <h2>Customer Information</h2>
+            <p>This is where you provide all your sensitive information.</p>
+
+            <p>
+                <label for="fullname">Your name</label><br>
+                <input type="text" id="fullname" name="fullname" required="required" placeholder="First and Last name">
+            </p>
+            <p>
+                <label for="email">Email address</label><br>
+                <input type="email" id="email" name="email" required="required" placeholder="Email address">
+            </p>
+            <p>
+                <label for="street">Street</label><br>
+                <input type="text" id="street" name="street" required="required" placeholder="Street">
+            </p>
+            <p>
+                <label for="housenumber">House number</label><br>
+                <input type="number" id="housenumber" name="housenumber" required="required" placeholder="House number">
+            </p>
+            <p>
+                <label for="payment">Payment method</label><br>
+                <select id="payment" name="payment">
+                    <option>Card</option>
+                    <option>Cash (via letter)</option>
+                    <option>Bitcoin</option>
+                    <option selected>Dogecoin</option>
+                    <option>Trumpcoin</option>
+                </select>
+            </p>
+            <p>Gender</p>
+            <div>
+                <input type="radio" id="male" name="gender" value="male">
+                <label for="male">Male</label>
+            </div>
+            <div>
+                <input type="radio" id="female" name="gender" value="female">
+                <label for="female">Female</label>
+            </div>
+            <div>
+                <input type="radio" id="unspecified" name="gender" value="unspecified" checked>
+                <label for="unspecified">Do not want to answer</label>
+            </div>
+        </section>
+        <button type="button">
+            <img src="/img/Orderbutton.jpg" alt="Order button" style="width: 30px;">
+            Confirm order
+        </button>
+    </main>
+    <hr>
+    <footer>
+        footer text
+    </footer>
+</body>
+
+</html>
