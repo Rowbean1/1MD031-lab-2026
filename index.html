@@ -4,48 +4,56 @@
 <!-- Fixa indentering: shift+alt+f -->
 
 <head>
-    <title>Burger website</title>
+    <title>Meme Burgers Online</title>
     <meta charset="utf-8" />
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
-    <header>
+    <header id="websiteheader">
+        <img src="/img/grill.jpg" alt="grill">
         <h1>Welcome to Meme Burgers Online</h1>
     </header>
     <main>
-        <section>
+        <section id="burgersection">
             <h2>Select Burgers</h2>
             <p>This is where you choose what burger you want to order</p>
 
-            <div style="display: inline-block">
-                <h3>McPickle Pounder</h3>
-                <img src="/img/McPicklePounder.jpg" alt="McPicklePounder" style="width: 300px;">
-                <ul>
-                    <li>Vegan</li>
-                    <li>Contains traces of pickles</li>
-                </ul>
-            </div>
+            <div class="wrapper">
+                <div class="burgerclass">
+                    <h3>McPickle Pounder</h3>
+                    <img src="/img/McPicklePounder.jpg" alt="McPicklePounder">
 
-            <div style="display: inline-block">
-                <h3>Saturn Burger</h3>
-                <img src="/img/SaturnBurger.jpg" alt="Saturnburger" style="width: 300px;">
-                <ul>
-                    <li>Vegan</li>
-                    <li>Contains traces of onion</li>
-                </ul>
-            </div>
+                    <ul>
+                        <li><span class="productinfo">Vegan</span></li>
+                        <li>Contains traces of<span class="productinfo"> pickles</span></li>
+                        <li><span class="productinfo">5800 kj</span></li>
+                    </ul>
+                </div>
 
-            <div style="display: inline-block">
-                <h3>Tomatonator</h3>
-                <img src="/img/Tomatonator.jpg" alt="Tomatonator" style="width: 300px;">
-                <ul>
-                    <li>Vegan</li>
-                    <li>Contains traces of tomato</li>
-                </ul>
+                <div class="burgerclass">
+                    <h3>Saturn Burger</h3>
+                    <img src="/img/SaturnBurger.jpg" alt="Saturnburger">
+                    <ul>
+                        <li><span class="productinfo">Vegan</span></li>
+                        <li>Contains traces of <span class="productinfo"> onion</span></li>
+                        <li><span class="productinfo">58 0000 kcal</span></li>
+                    </ul>
+                </div>
+
+                <div class="burgerclass">
+                    <h3>Tomatonator</h3>
+                    <img src="/img/Tomatonator.jpg" alt="Tomatonator">
+                    <ul>
+                        <li><span class="productinfo">Vegan</span></li>
+                        <li>Contains traces of <span class="productinfo"> tomato</span></li>
+                        <li><span class="productinfo">67 kcal</span></li>
+                    </ul>
+                </div>
             </div>
 
         </section>
-        <section>
+        <section id="ordersection">
             <h2>Customer Information</h2>
             <p>This is where you provide all your sensitive information.</p>
 
@@ -90,7 +98,7 @@
             </div>
         </section>
         <button type="button">
-            <img src="/img/Orderbutton.jpg" alt="Order button" style="width: 30px;">
+            <img src="/img/Orderbutton.jpg" alt="Order button">
             Confirm order
         </button>
     </main>
