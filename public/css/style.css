@@ -8,6 +8,13 @@
     position: relative;
 }
 
+#burgersection {
+
+    background-color: black;
+    color: white;
+    border: 4px dashed white;
+}
+
 #websiteheader img {
     opacity: 0.75;
     width: 100%;
@@ -27,17 +34,6 @@ body {
     font-family: 'Georgia', serif;
 }
 
-
-.productinfo {
-    font-weight: bold;
-}
-
-#burgersection {
-
-    background-color: black;
-    color: white;
-    border: 4px dashed white;
-}
 
 #ordersection {
     border: 4px dashed black;
@@ -63,6 +59,19 @@ button img {
 }
 
 
+
+.wrapper {
+    display: grid;
+    grid-template-columns: 30% 30% 30%;
+    grid-gap: 10px;
+}
+
+
+.productinfo {
+    font-weight: bold;
+}
+
+
 .burgerclass {
     margin: 15px;
     padding: 10px;
@@ -71,14 +80,6 @@ button img {
 .burgerclass img {
     width: 300px;
 }
-
-
-.wrapper {
-    display: grid;
-    grid-template-columns: 30% 30% 30%;
-    grid-gap: 10px;
-}
-
 
 
 
