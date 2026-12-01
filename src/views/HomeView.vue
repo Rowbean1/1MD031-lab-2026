@@ -31,14 +31,6 @@
           <input type="email" id="email" v-model="email" required="required" placeholder="Email address">
         </p>
         <p>
-          <label for="street">Street</label><br>
-          <input type="text" id="street" v-model="street" required="required" placeholder="Street">
-        </p>
-        <p>
-          <label for="housenumber">House number</label><br>
-          <input type="number" id="housenumber" v-model="housenumber" required="required" placeholder="House number">
-        </p>
-        <p>
           <label for="payment">Payment method</label><br>
           <select id="payment" v-model="payment">
             <option>Card</option>
@@ -48,6 +40,21 @@
             <option>Trumpcoin</option>
           </select>
         </p>
+
+
+        <p> Delivery location:</p>
+        <div id="mapsection">
+          <div id="map" v-on:click="setLocation">
+
+            <div id="target" v-bind:style="{ left: location.x + 'px', top: location.y + 'px' }">
+              T
+            </div>
+          </div>
+
+        </div>
+
+
+
         <p>Gender</p>
         <div>
           <input type="radio" id="male" v-model="gender" value="male">
@@ -64,7 +71,7 @@
       </section>
 
       <button type="button" v-on:click="placeOrder">
-        <img src="/img/Orderbutton.jpg" alt="Order button">,
+        <img src="/img/Orderbutton.jpg" alt="Order button">
         Confirm order
       </button>
     </main>
@@ -73,12 +80,7 @@
     <footer>
       footer text
     </footer>
-
-    <div id="map" v-on:click="addOrder">
-      click here
-    </div>
   </div>
-
 </template>
 
 
@@ -98,13 +100,16 @@ function MenuItem(name, vegan, image, gluten, lactose, kCal) {
   this.kCal = kCal;
 }
 
+
+/* från tidigare uppgift
 const burgers = [
   new MenuItem("McPickle Pounder", true, "/img/McPicklePounder.jpg", false, false, 5800),
   new MenuItem("Saturn Burger", true, "/img/SaturnBurger.jpg", true, false, 580000),
   new MenuItem("Tomatonator", true, "/img/Tomatonator.jpg", false, false, 67)
 ];
 
-console.log(burgers);
+//console.log(burgers);//
+*/
 
 
 export default {
@@ -117,11 +122,10 @@ export default {
       burgers: menu,
       fullname: "",
       email: "",
-      street: "",
-      housenumber: "",
       payment: "Dogecoin",
       gender: "unspecified",
-      orderedBurgers: {}
+      orderedBurgers: {},
+      location: { x: 0, y: 0 }
     }
   },
   methods: {
@@ -130,35 +134,45 @@ export default {
       return Math.floor(Math.random() * 100000);
     },
 
-
-    addOrder: function (event) {
+    setLocation: function (event) {
       var offset = {
         x: event.currentTarget.getBoundingClientRect().left,
         y: event.currentTarget.getBoundingClientRect().top
       };
-      socket.emit("addOrder", {
-        orderId: this.getOrderNumber(),
-        details: {
-          x: event.clientX - 10 - offset.x,
-          y: event.clientY - 10 - offset.y
-        },
-        orderItems: ["Beans", "Curry"]
+
+      this.location = {
+        x: event.clientX - 10 - offset.x, y: event.clientY - 10 - offset.y
       }
-      );
+    },
+
+    addToOrder: function (event) {
+      this.orderedBurgers[event.name] = event.amount;
     },
 
     placeOrder: function (event) {
       console.log(this.fullname);
       console.log(this.email);
-      console.log(this.street);
-      console.log(this.housenumber);
       console.log(this.payment);
       console.log(this.gender);
-      console.log(this.orderedBurgers); 
-    },
+      console.log(this.orderedBurgers);
 
-    addToOrder: function (event) {
-      this.orderedBurgers[event.name] = event.amount;
+      socket.emit("addOrder", {
+        orderId: this.getOrderNumber(),
+        details: {
+          x: this.location.x,
+          y: this.location.y
+        },
+
+        orderItems: this.orderedBurgers,
+
+        customer: {
+          email: this.email,
+          fullname: this.fullname,
+          gender: this.gender,
+          payment: this.payment,
+        }
+      }
+      );
     }
   }
 }
@@ -234,8 +248,19 @@ button img {
 
 
 #map {
-  width: 300px;
-  height: 300px;
-  background-color: red;
+  width: 1920px;
+  height: 1078px;
+  background: url("/img/polacks.jpg");
+  position: relative;
+}
+
+#target {
+  position: absolute;
+}
+
+#mapsection {
+  width: 100%;
+  height: 600px;
+  overflow: scroll;
 }
 </style>

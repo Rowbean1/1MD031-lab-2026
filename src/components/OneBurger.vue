@@ -6,13 +6,18 @@
     <img v-bind:src="burger.image" v-bind:alt="burger.name">
 
     <ul>
-      <li><span class="productinfo">Vegan</span></li>
-      <li>Contains traces of<span class="productinfo"> pickles</span></li>
-      <li><span class="productinfo"> {{ burger.kCal }} kCal</span></li>
+      <li v-if="burger.vegan"><span class="productinfo">Vegan</span></li>
+      <li v-if="burger.gluten">Contains <span class="productinfo">gluten</span></li>
+      <li v-if="burger.lactose">Contains <span class="productinfo">lactose</span></li>
+      <li><span class="productinfo">{{ burger.kCal }} kCal</span></li>
     </ul>
-    <button v-on:click="addBurger">add burger</button>
-    <p> {{ amountOrdered }}</p>
-    <button v-on:click="removeBurger">remove burger</button>
+
+    <p>
+      <button v-on:click="removeBurger">-</button>
+      {{ amountOrdered }}
+      <button v-on:click="addBurger">+</button>
+    </p>
+
   </div>
 </template>
 
@@ -40,7 +45,7 @@ export default {
     removeBurger: function () {
       if (this.amountOrdered > 0) {
         this.amountOrdered = this.amountOrdered - 1;
-        this.$emit("orderedBurger", { name: this.burger.name, amount: this.amountOrdered }); 
+        this.$emit("orderedBurger", { name: this.burger.name, amount: this.amountOrdered });
       }
     }
   }
