@@ -1,0 +1,29 @@
+
+
+[
+  {
+    "name": "McPickle Pounder",
+    "vegan": true,
+    "image": "/img/McPicklePounder.jpg",
+    "gluten": false,
+    "lactose": false,
+    "kCal": 5800
+  },
+  {
+    "name": "Saturn Burger",
+    "vegan": true,
+    "image": "/img/SaturnBurger.jpg",
+    "gluten": true,
+    "lactose": false,
+    "kCal": 580000
+  },
+  {
+    "name": "Tomatonator",
+    "vegan": true,
+    "image": "/img/Tomatonator.jpg",
+    "gluten": false,
+    "lactose": false,
+    "kCal": 67
+  }
+]
+

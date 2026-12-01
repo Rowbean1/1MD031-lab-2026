@@ -13,7 +13,8 @@
         <p>This is where you choose what burger you want to order</p>
 
         <div class="wrapper">
-          <Burger v-for="burger in burgers" v-bind:burger="burger" v-bind:key="burger.name" />
+          <Burger v-for="burger in burgers" v-bind:burger="burger" v-bind:key="burger.name"
+            v-on:orderedBurger="addToOrder($event)" />
         </div>
       </section>
 
@@ -23,23 +24,23 @@
 
         <p>
           <label for="fullname">Your name</label><br>
-          <input type="text" id="fullname" name="fullname" required="required" placeholder="First and Last name">
+          <input type="text" id="fullname" v-model="fullname" required="required" placeholder="First and Last name">
         </p>
         <p>
           <label for="email">Email address</label><br>
-          <input type="email" id="email" name="email" required="required" placeholder="Email address">
+          <input type="email" id="email" v-model="email" required="required" placeholder="Email address">
         </p>
         <p>
           <label for="street">Street</label><br>
-          <input type="text" id="street" name="street" required="required" placeholder="Street">
+          <input type="text" id="street" v-model="street" required="required" placeholder="Street">
         </p>
         <p>
           <label for="housenumber">House number</label><br>
-          <input type="number" id="housenumber" name="housenumber" required="required" placeholder="House number">
+          <input type="number" id="housenumber" v-model="housenumber" required="required" placeholder="House number">
         </p>
         <p>
           <label for="payment">Payment method</label><br>
-          <select id="payment" name="payment">
+          <select id="payment" v-model="payment">
             <option>Card</option>
             <option>Cash (via letter)</option>
             <option>Bitcoin</option>
@@ -49,20 +50,21 @@
         </p>
         <p>Gender</p>
         <div>
-          <input type="radio" id="male" name="gender" value="male">
+          <input type="radio" id="male" v-model="gender" value="male">
           <label for="male">Male</label>
         </div>
         <div>
-          <input type="radio" id="female" name="gender" value="female">
+          <input type="radio" id="female" v-model="gender" value="female">
           <label for="female">Female</label>
         </div>
         <div>
-          <input type="radio" id="unspecified" name="gender" value="unspecified" checked>
+          <input type="radio" id="unspecified" v-model="gender" value="unspecified" checked>
           <label for="unspecified">Do not want to answer</label>
         </div>
       </section>
-      <button type="button">
-        <img src="/img/Orderbutton.jpg" alt="Order button">
+
+      <button type="button" v-on:click="placeOrder">
+        <img src="/img/Orderbutton.jpg" alt="Order button">,
         Confirm order
       </button>
     </main>
@@ -83,6 +85,7 @@
 <script>
 import Burger from '../components/OneBurger.vue'
 import io from 'socket.io-client'
+import menu from '../assets/menu.json'
 
 const socket = io("localhost:3000");
 
@@ -111,13 +114,23 @@ export default {
   },
   data: function () {
     return {
-      burgers: burgers
+      burgers: menu,
+      fullname: "",
+      email: "",
+      street: "",
+      housenumber: "",
+      payment: "Dogecoin",
+      gender: "unspecified",
+      orderedBurgers: {}
     }
   },
   methods: {
+
     getOrderNumber: function () {
       return Math.floor(Math.random() * 100000);
     },
+
+
     addOrder: function (event) {
       var offset = {
         x: event.currentTarget.getBoundingClientRect().left,
@@ -132,6 +145,20 @@ export default {
         orderItems: ["Beans", "Curry"]
       }
       );
+    },
+
+    placeOrder: function (event) {
+      console.log(this.fullname);
+      console.log(this.email);
+      console.log(this.street);
+      console.log(this.housenumber);
+      console.log(this.payment);
+      console.log(this.gender);
+      console.log(this.orderedBurgers); 
+    },
+
+    addToOrder: function (event) {
+      this.orderedBurgers[event.name] = event.amount;
     }
   }
 }
@@ -140,7 +167,6 @@ export default {
 
 
 <style>
-
 #websiteheader {
   margin: 0 40px;
   height: 250px;
@@ -213,4 +239,3 @@ button img {
   background-color: red;
 }
 </style>
-
